@@ -35,3 +35,14 @@ out/
 
 ### VS Code ###
 .vscode/
+
+### Logs and Runtime Files ###
+logs/
+*.log
+*.pid
+
+### Docker volumes ###
+mysql_data/
+
+### Claude Config ###
+.claude/settings.local.json
