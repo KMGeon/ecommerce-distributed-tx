@@ -91,7 +91,7 @@ public void rollback(Xid xid) throws XAException {
 }
 ```
 
-![2pc.png](2pc.png)
+![2pc.png](../img/2pc.png)
 
 ## 3. MySQL XA 트랜잭션 실습 요약
 
