@@ -1,0 +1,18 @@
+services:
+  study-database:
+    container_name: study-database
+    image: mysql:8.0.22
+    platform: linux/amd64
+    environment:
+      MYSQL_DATABASE: KMG
+      MYSQL_ROOT_PASSWORD: 1234
+    volumes:
+      - ./infra/database/config:/etc/mysql/conf.d
+    ports:
+      - "3306:3306"
+
+  redis:
+    container_name: redis
+    image: redis:7.0-alpine
+    ports:
+      - "6379:6379"
