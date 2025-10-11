@@ -20,4 +20,4 @@ spring:
         default_batch_fetch_size: 100
 
 server:
-  port: 8083
+  port: 8080

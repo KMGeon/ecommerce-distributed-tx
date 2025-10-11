@@ -13,59 +13,35 @@ public class ProductFacadeService {
     private final ProductService productService;
 
     public ProductResult.Reserve tryReserve(ProductCommand.Reserve command) {
-        int maxRetries = 3;
-        long baseDelayMs = 100;
-        
-        for (int attempt = 1; attempt <= maxRetries; attempt++) {
+        int tryCnt = 0;
+        while (tryCnt < 3) {
             try {
                 return productService.tryReserve(command);
             } catch (ObjectOptimisticLockingFailureException e) {
-                if (attempt == maxRetries) {
-                    log.error("상품 예약 실패 - 최대 재시도 횟수 초과: {}", command, e);
-                    throw new RuntimeException("예약에 실패하였습니다. 잠시 후 다시 시도해주세요.");
-                }
-                
-                long delayMs = calculateBackoffDelay(baseDelayMs, attempt);
-                log.warn("상품 예약 실패 (시도 {}/{}), {}ms 후 재시도: {}", attempt, maxRetries, delayMs, e.getMessage());
-                
-                try {
-                    Thread.sleep(delayMs);
-                } catch (InterruptedException ie) {
-                    Thread.currentThread().interrupt();
-                    throw new RuntimeException("재시도 중 인터럽트 발생", ie);
-                }
+                tryCnt++;
             }
         }
-        
-        throw new RuntimeException("예약에 실패하였습니다.");
+        throw new RuntimeException("예약에 실패아셨습니다.");
     }
 
-
-    public void confirmReserve(ProductCommand.Confirm command){
-        int tryCount = 0;
-        while (tryCount < 3) {
-            try {
-                productService.confirmReserve(command);
-            }catch (ObjectOptimisticLockingFailureException e){
-                tryCount++;
-            }
-        }
+    public void confirm(ProductCommand.Confirm command){
+        executeWithRetry(() -> productService.confirm(command), "확정에 실패하였습니다.");
     }
 
     public void cancel(ProductCommand.Cancel command){
-        int tryCount = 0;
-        while (tryCount < 3) {
+        executeWithRetry(() -> productService.cancel(command), "취소에 실패하였습니다.");
+    }
+
+    private void executeWithRetry(Runnable operation, String errorMessage) {
+        int tryCnt = 0;
+        while (tryCnt < 3) {
             try {
-                productService.cancel(command);
-            }catch (ObjectOptimisticLockingFailureException e){
-                tryCount++;
+                operation.run();
+                return;
+            } catch (ObjectOptimisticLockingFailureException e) {
+                tryCnt++;
             }
         }
-    }
-    
-    private long calculateBackoffDelay(long baseDelayMs, int attempt) {
-        long exponentialDelay = baseDelayMs * (1L << (attempt - 1));
-        double jitter = Math.random() * 0.3;
-        return (long) (exponentialDelay * (1 + jitter));
+        throw new RuntimeException(errorMessage);
     }
 }

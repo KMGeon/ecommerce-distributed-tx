@@ -115,20 +115,20 @@ main() {
     print_header "Starting Microservices"
     
     # Start services
-    start_service "order" "8083"
+    start_service "order" "8080"
     start_service "point" "8081"
     start_service "product" "8082"
     
     print_header "Health Checks"
     
     # Health checks
-    check_service_health "order" "8083"
+    check_service_health "order" "8080"
     check_service_health "point" "8081"
     check_service_health "product" "8082"
     
     print_header "Startup Complete"
     print_message "All microservices are running:"
-    echo -e "  ${BLUE}Order Service:${NC}   http://localhost:8083"
+    echo -e "  ${BLUE}Order Service:${NC}   http://localhost:8080"
     echo -e "  ${BLUE}Point Service:${NC}   http://localhost:8081"
     echo -e "  ${BLUE}Product Service:${NC} http://localhost:8082"
     echo ""

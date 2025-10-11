@@ -54,9 +54,9 @@ public class ProductService {
     }
 
     @Transactional
-    public void confirmReserve(ProductCommand.Confirm command){
+    public void confirm(ProductCommand.Confirm command){
         List<ProductReservation> reservations = productReservationRepository.findAllByRequestId(command.requestId());
-        if (!reservations.isEmpty()) {
+        if (reservations.isEmpty()) {
             throw new RuntimeException("예약된 정보가 없습니다.");
         }
 
