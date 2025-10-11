@@ -23,4 +23,16 @@ public class ProductRequest {
     public record ReserveItem(Long productId, Long reserveQuantity) {
     }
 
+
+    public record Confirm(String requestId){
+        public ProductCommand.Confirm toCommand() {
+            return new ProductCommand.Confirm(requestId);
+        }
+    }
+
+    public record Cancel(String requestId){
+        public ProductCommand.Cancel toCommand() {
+            return new ProductCommand.Cancel(requestId);
+        }
+    }
 }

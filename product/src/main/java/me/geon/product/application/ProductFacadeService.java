@@ -39,6 +39,29 @@ public class ProductFacadeService {
         
         throw new RuntimeException("예약에 실패하였습니다.");
     }
+
+
+    public void confirmReserve(ProductCommand.Confirm command){
+        int tryCount = 0;
+        while (tryCount < 3) {
+            try {
+                productService.confirmReserve(command);
+            }catch (ObjectOptimisticLockingFailureException e){
+                tryCount++;
+            }
+        }
+    }
+
+    public void cancel(ProductCommand.Cancel command){
+        int tryCount = 0;
+        while (tryCount < 3) {
+            try {
+                productService.cancel(command);
+            }catch (ObjectOptimisticLockingFailureException e){
+                tryCount++;
+            }
+        }
+    }
     
     private long calculateBackoffDelay(long baseDelayMs, int attempt) {
         long exponentialDelay = baseDelayMs * (1L << (attempt - 1));

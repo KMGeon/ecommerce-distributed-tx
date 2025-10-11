@@ -39,6 +39,19 @@ public class Product {
         return quantity * price;
     }
 
+    public void confirm(Long requestQty){
+        if(this.quantity < requestQty)throw new RuntimeException("재고가 부족합니다.");
+        if(this.reservedQuantity < requestQty)throw new RuntimeException("재고가 부족합니다.");
+
+        this.quantity -= requestQty;
+        this.reservedQuantity -= requestQty;
+    }
+
+    public void cancel(Long requestQty){
+        if(this.reservedQuantity < requestQty)throw new RuntimeException("예약된 수량이 부족합니다.");
+        this.reservedQuantity -= requestQty;
+    }
+
     public void buy(Long quantity){
         System.out.println("quantity = " + quantity);
         if(this.quantity < quantity){

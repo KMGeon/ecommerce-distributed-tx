@@ -28,5 +28,30 @@ public class ProductController {
         }finally {
             redisLockService.releaseLock(key);
         }
+
+    }
+
+    @PostMapping("/product/confirm")
+    public void confirm(@RequestBody ProductRequest.Confirm request) {
+        String key ="product:" + request.requestId();
+        boolean acquiredLock = redisLockService.tryLock(key, request.requestId());
+        if(!acquiredLock) throw new RuntimeException("락 획득에 실패하였습니다.");
+        try {
+            facadeService.confirmReserve(request.toCommand());
+        }finally {
+            redisLockService.releaseLock(key);
+        }
+    }
+
+    @PostMapping("/product/cancel")
+    public void cancel(@RequestBody ProductRequest.Cancel request) {
+        String key ="product:" + request.requestId();
+        boolean acquiredLock = redisLockService.tryLock(key, request.requestId());
+        if(!acquiredLock) throw new RuntimeException("락 획득에 실패하였습니다.");
+        try {
+            facadeService.cancel(request.toCommand());
+        }finally {
+            redisLockService.releaseLock(key);
+        }
     }
 }
