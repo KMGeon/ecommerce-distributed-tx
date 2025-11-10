@@ -1,8 +1,10 @@
 package me.geon.product.domain;
 
 import jakarta.persistence.*;
+import lombok.Getter;
 
 @Entity
+@Getter
 @Table(name = "products")
 public class Product {
     @Id
@@ -12,6 +14,9 @@ public class Product {
     private Long quantity;
 
     private Long price;
+
+    @Version
+    private Long version;
 
     public Product() {}
 
@@ -25,10 +30,13 @@ public class Product {
     }
 
     public void buy(Long quantity){
-        System.out.println("quantity = " + quantity);
         if(this.quantity < quantity){
             throw new RuntimeException("재고가 부족합니다.");
         }
         this.quantity = this.quantity - quantity;
+    }
+
+    public void cancel(Long quantity){
+        this.quantity = this.quantity + quantity;
     }
 }
