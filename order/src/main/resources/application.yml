@@ -19,5 +19,10 @@ spring:
         format_sql: true
         default_batch_fetch_size: 100
 
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
 server:
-  port: 8080
+  port: 8083

@@ -7,11 +7,7 @@
       "Bash(git commit:*)",
       "Bash(git push:*)",
       "Bash(git rm:*)",
-      "Bash(chmod:*)",
-      "Bash(./status-microservices.sh)",
-      "Bash(docker-compose up:*)",
-      "Bash(./gradlew:*)",
-      "Bash(tree:*)"
+      "Bash(chmod:*)"
     ],
     "deny": [],
     "ask": []

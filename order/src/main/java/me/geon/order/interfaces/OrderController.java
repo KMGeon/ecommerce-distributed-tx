@@ -19,7 +19,7 @@ public class OrderController {
     private final OrderCoordinator orderCoordinator;
 
     @PostMapping("/order")
-    public CreateOrderResponse createOrder(@RequestBody CreateOrderRequest request){
+    public CreateOrderResponse createOrder(@RequestBody CreateOrderRequest request) {
         CreateOrderCommand command = request.toCommand();
         CreateOrderResult order = orderService.createOrder(command);
         return new CreateOrderResponse(order.orderId());
@@ -27,7 +27,6 @@ public class OrderController {
 
     @PostMapping("/order/place")
     public void placeOrder(@RequestBody PlaceOrderRequest request) {
-
-            orderCoordinator.placeOrder(request.toCommand());
+        orderService.placeOrder(request.toCommand());
     }
 }
