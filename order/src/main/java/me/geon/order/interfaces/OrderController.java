@@ -6,9 +6,8 @@ import me.geon.order.application.OrderService;
 import me.geon.order.application.RedisLockService;
 import me.geon.order.application.dto.CreateOrderCommand;
 import me.geon.order.application.dto.CreateOrderResult;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
+import me.geon.order.domain.Order;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequiredArgsConstructor
@@ -28,5 +27,10 @@ public class OrderController {
     @PostMapping("/order/place")
     public void placeOrder(@RequestBody PlaceOrderRequest request) {
         orderService.placeOrder(request.toCommand());
+    }
+
+    @GetMapping("/order/{id}/status")
+    public Order.OrderStatus getStatus(@PathVariable Long id) {
+        return orderService.getStatus(id);
     }
 }
