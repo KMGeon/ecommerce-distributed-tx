@@ -19,10 +19,24 @@ public class Order {
     }
 
     public enum OrderStatus {
-        CREATED, COMPLETED
+        CREATED, REQUEST, COMPLETED, FAIL
     }
 
     public void complete(){
         this.status = OrderStatus.COMPLETED;
+    }
+
+    public void request(){
+        if(status != OrderStatus.CREATED){
+            throw new RuntimeException("잘못된 요청입니다.");
+        }
+        status = OrderStatus.REQUEST;
+    }
+
+    public void fail(){
+        if(status != OrderStatus.REQUEST){
+            throw new RuntimeException("잘못된 요청입니다.");
+        }
+        status = OrderStatus.FAIL;
     }
 }

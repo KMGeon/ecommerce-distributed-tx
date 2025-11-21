@@ -1,0 +1,13 @@
+package me.geon.point.infrastructure;
+
+
+import me.geon.point.domain.Point;
+import me.geon.point.domain.PointTransactionHistory;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface PointTransactionHistoryRepository extends JpaRepository<PointTransactionHistory, Long> {
+    PointTransactionHistory findByRequestIdAndTransactionType(
+            String requestId,
+            PointTransactionHistory.TransactionType transactionType
+    );
+}
